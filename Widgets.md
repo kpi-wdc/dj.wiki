@@ -42,6 +42,6 @@ When the widget is uploaded this information should be merged into `resources/wi
 
 # Uploading
 
-When the widget archive is uploaded using PUT-request to address `/widgets/WIDGET_NAME` it should be unzipped into `/resources/widgets/WIDGET_NAME`. All files should be checked to be safe (there should be a white-list of allowed files: image files, text files, *.js, *.css, *.html, *.txt files and probably a few others. Java code uploading should be strictly prohibited!
+When the widget archive is uploaded using PUT-request to address `/widgets/WIDGET_NAME` it should be unzipped into `/resources/widgets/WIDGET_NAME`. All files should be checked to be safe (there should be a white-list of allowed file extensions: image files, text files, *.js, *.css, *.html, *.txt files and probably a few others. Java code uploading should be strictly prohibited!
 
 All the paths are relative to `src/main/webapp`.
