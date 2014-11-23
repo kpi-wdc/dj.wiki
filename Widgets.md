@@ -38,7 +38,7 @@ From developer's view widget is a directory located in `resources` and called `W
 - widget.js (optional)
 - icon.png (optional small icon)
 - screenshots/ (optional directory with screenshot examples)
-- bower.json (
+- bower.json (not designed as for now, implementation should be delayed).
 
 
 # Uploading
