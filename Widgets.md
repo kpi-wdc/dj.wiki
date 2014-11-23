@@ -37,22 +37,22 @@ From developer's view widget is a directory located in `resources` and called `W
 - widget.html (optional)
 - widget.js (optional)
 - icon.png (optional small icon)
-- screnshots/ (optional directory with screenshot examples)
-- 
+- screenshots/ (optional directory with screenshot examples)
+
 
 
 # Uploading
 
-When the widget archive is uploaded using PUT-request to address `/widgets/WIDGET_NAME` it should be unzipped into `/resources/widgets/WIDGET_NAME`. All files should be checked to be safe (there should be a white-list of allowed file extensions: image files, text files, *.js, *.css, *.html, *.txt files and probably a few others. Java code uploading should be strictly prohibited!
+When the widget archive is uploaded using PUT-request to address `/widgets/WIDGET_NAME` it should be unzipped into `/resources/widgets/WIDGET_NAME`. All files should be checked to be safe (there should be a whitelist of allowed file extensions: image files, text files, *.js, *.css, *.html, *.txt files and probably a few others. Java code uploading should be strictly prohibited!
 
 
 
 When the widget is uploaded `widget.json` should be merged into `resources/widgets.json` in the following way: 
 - new properties are added to the `widget.json's` JOSN-object: `nohtml: true` if there is no `widget.html` file, `widget.js` if there is no main JS file, `noicon: true`, if there is no icon.
 
-Example for title widget. Original
+Example for `title` widget. Original
 ```
-{
+  {
     "description": "Description of widget \"title\"",
     "schema": {
       "type": "object",
@@ -64,11 +64,11 @@ Example for title widget. Original
         }
       }
     }
-}
+  }
 ```
 Resulting:
 ```
-{
+  {
     "description": "Description of widget \"title\"",
     "nojs": true,
     "schema": {
@@ -81,11 +81,30 @@ Resulting:
         }
       }
     }
-}
+  }
 ``` 
-
-
 - `widget.json's` JSON object is wrapped into another JSON object like this: `{ "WIDGET_NAME": OLD_JSON_OBJECT }`
+Next result:
+`
+
+{
+  "title": {
+    "description": "Description of widget \"title\"",
+    "nojs": true,
+    "schema": {
+      "type": "object",
+      "title": "Title widget",
+      "properties": {
+        "title": {
+          "title": "Set title",
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+`
 - resulting json is merged with existing JSON-object located in `widgets.json` with the logic identical to (`angular.merge` or `jQuery.extend`).
 
-All the paths are relative to `src/main/webapp`.
+
+###### All the paths are relative to `src/main/webapp`.
