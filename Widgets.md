@@ -43,11 +43,11 @@ From developer's view widget is a directory located in `resources` and called `W
 
 # Uploading
 
-When the widget archive is uploaded using PUT-request to address `/widgets/WIDGET_NAME` it should be unzipped into `/resources/widgets/WIDGET_NAME`. All files should be checked to be safe (there should be a whitelist of allowed file extensions: image files, text files, *.js, *.css, *.html, *.txt files and probably a few others. Java code uploading should be strictly prohibited!
+When the widget archive is uploaded using PUT-request to address `widgets/WIDGET_NAME` it should be unzipped into `resources/widgets/WIDGET_NAME`. All files should be checked to be safe (there should be a whitelist of allowed file extensions: image files, text files, *.js, *.css, *.html, *.txt files and probably a few others. Java code uploading should be strictly prohibited!
 
 
 After the widget was uploaded and put in it's directory `gulp build` task should be invoked. `gulp build`'s logic should be extended with merging widget's `widget.json` into single `resources/widgets/widgets.json` in the following way: 
-- new properties are added to the `widget.json's` JOSN-object: `nohtml: true` if there is no `widget.html` file, `widget.js` if there is no main JS file, `noicon: true`, if there is no icon.
+- new properties are added to the `widget.json's` JSON-object: `nohtml: true` if there is no `widget.html` file, `widget.js` if there is no main JS file, `noicon: true`, if there is no icon.
 
 Example for `title` widget. Original
 ```
