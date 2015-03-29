@@ -45,7 +45,7 @@ The first example request sends data to be processed in its data field and expec
 
 The second example request sends data_id which represents existent id returned by previous computations and expects data as a result. It makes request to the module called `avg`.
 
-After making all necessary computations, as a response to client's request, server sends an object that corresponds to the following schema (HTTP: `OK`, code 200):
+After making all necessary computations, as a response to client's request, server sends an object that corresponds to the following schema (`HTTP: OK, code 200`):
 
 ```
 {
@@ -56,6 +56,10 @@ After making all necessary computations, as a response to client's request, serv
     {"name": "parent", "type": "string"}
 }
 ```
+
+Server may respond with `HTTP: Bad request, code 400` when a request was malformed or data_id was nonexistent.
+
+Server responds with `HTTP: Internal server error, code 500` if some error happened during performing computations. 
 
 Sample response of "response_type": "data":
 
