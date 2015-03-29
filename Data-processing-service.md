@@ -41,9 +41,9 @@ or
 }
 ```
 
-The first example request sends data to be processed in its data field and expects data_id as a result. It makes request to the module called `multiplier`.
+The first example request sends JSON `data` object to be processed in its data field and expects `data_id` as a result. It makes request to the module called `multiplier`.
 
-The second example request sends data_id which represents existent id returned by previous computations and expects data as a result. It makes request to the module called `avg`.
+The second example request sends `data_id` which represents existent `data_id` returned by previous computations and expects JSON `data` object as a result. It makes request to the module called `avg`.
 
 After making all necessary computations, as a response to client's request, server sends an object that corresponds to the following schema (`HTTP: OK, code 200`):
 
