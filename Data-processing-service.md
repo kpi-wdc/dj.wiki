@@ -59,7 +59,7 @@ After making all necessary computations, as a response to client's request, serv
 
 Server may respond with `HTTP: Bad request, code 400` when a request was malformed or data_id was nonexistent.
 
-Server responds with `HTTP: Internal server error, code 500` if some error happened during performing computations. 
+Server responds with `HTTP: Internal server error, code 500` if some error happened while performing the computations. 
 
 Sample response of "response_type": "data":
 
