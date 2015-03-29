@@ -12,3 +12,30 @@ To send a request for data processing you should make HTTP `POST` request for `l
    {"name": "response_type", "type": ["data", "data_id"]}
 }
 ```
+For example next two examples represent valid request objects:
+
+```
+{
+  "data": {
+    "values": [1, 2, 4]
+  },
+  "params": {
+    "multiplier": 2
+  },
+  "proc_name": "multiplier",
+  "response_type": "data_id"
+}
+```
+
+or
+
+```
+{
+  "data_id": "55184973dbbadcf05d65df0e",
+  "params": {
+    "precision": 4
+  },
+  "proc_name": "avg",
+  "response_type": "data"
+}
+```
