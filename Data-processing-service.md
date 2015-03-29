@@ -9,10 +9,11 @@ To send a request for data processing you should make HTTP `POST` request for `l
 {
    [{"name": "data", "type": "json"} or {"name": "data_id", "type": "string"}],
    {"name": "proc_name", "type": "string"},
+   [{"name": "params", "type": "json"} or nothing],
    {"name": "response_type", "type": ["data", "data_id"]}
 }
 ```
-For example next two examples represent valid request objects:
+Next two examples represent valid request objects:
 
 ```
 {
@@ -39,3 +40,7 @@ or
   "response_type": "data"
 }
 ```
+
+The first example request sends data to be processed in its data field and expects data_id as a result. It makes request to the module called `multiplier`.
+The second example request sends data_id which represents existent id returned by previous computations and expects data as a result. It makes request to the module called `avg`.
+
