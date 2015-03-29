@@ -5,8 +5,10 @@ With the help of data processing service, which can be accessed via URL localhos
 All the modules are located under `proc/` directory and are implemented as usual `node.js` modules. Entry points to the modules are described in `config/executables.js` file, where logical name of a module maps to its enty point.
 
 To send a request for data processing you should make HTTP `POST` request for `localhost:8080/api/data/process` URL, where request body is a JSON object that corresponds to the following schema:
-`{
+```
+{
    [{"name": "data", "type": "json"} or {"name": "data_id", "type": "string"}],
    {"name": "proc_name", "type": "string"},
    {"name": "response_type", "type": ["data", "data_id"]}
-}`
+}
+```
